@@ -1,5 +1,7 @@
 # Doppio: build, test, install. Command Line Tools are enough (no Xcode).
 SWIFT       ?= swift
+# Swift 6.4 calls this flag deprecated, but with the Command Line Tools alone its default build system does not
+# start, not even for an empty package (“Could not initialize build system”). So the flag stays.
 BUILD_FLAGS := --build-system native
 DEV_DIR     := $(shell xcode-select -p 2>/dev/null)
 # Command Line Tools keep Swift Testing outside the default search paths.
