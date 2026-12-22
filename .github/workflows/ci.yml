@@ -13,25 +13,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
-    name: Test
+  # Everything that needs a Mac is one job: every macOS job waits in GitHub's queue on its own.
+  macos:
+    name: Build, test and install
     runs-on: macos-26
     timeout-minutes: 20
+    env:
+      # The README asks only for the Command Line Tools, so CI uses them instead of the runner's Xcode.
+      DEVELOPER_DIR: /Library/Developer/CommandLineTools
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - run: swift --version
-      - run: make test
-
-  app:
-    name: Build the app
-    runs-on: macos-26
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
       - run: make app
       - name: Check the signature and the bundle
         run: |
@@ -40,6 +34,25 @@ jobs:
           test -x build/Doppio.app/Contents/Helpers/doppiod
           test -f build/Doppio.app/Contents/Resources/en.lproj/RECOVERY.md
           test -f build/Doppio.app/Contents/Resources/pl.lproj/RECOVERY.md
+      - run: make test
+      # The runner is a throwaway Mac, so the installer can run for real. The paths are the README's table.
+      - name: Install Doppio, then remove it
+        run: |
+          installed=(
+            /Applications/Doppio.app
+            /Library/PrivilegedHelperTools/com.doppio.helper
+            /Library/LaunchDaemons/com.doppio.helper.plist
+            "/Library/Application Support/Doppio"
+            ~/Library/LaunchAgents/com.doppio.app.plist
+          )
+          make install
+          ls -d "${installed[@]}"
+          sleep 3
+          launchctl print system/com.doppio.helper | grep 'state = running'
+          make uninstall
+          for path in "${installed[@]}"; do
+            if [ -e "$path" ]; then echo "Left behind: $path"; exit 1; fi
+          done
 
   scripts:
     name: Check the scripts

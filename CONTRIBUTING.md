@@ -51,6 +51,6 @@ To try a change with the real helper, install it with `make install`. If your Ma
 
 - Write commit subjects as `type: what changes`, for example `fix: keep the time limit after the lid opens`. The types are `feat`, `fix`, `docs`, `test`, `refactor`, `ci` and `chore`.
 - Keep a pull request to one topic, and say how you checked it.
-- `make test` must pass. CI runs it on every pull request, builds the app and checks the scripts.
+- `make test` must pass; the one accepted failure is `polishHasNoEnglish` while a Polish text is still missing. On every pull request CI builds the app, runs the tests, installs and removes Doppio on a clean Mac, and checks the scripts.
 
 Your contribution is licensed under the [MIT License](LICENSE), like the rest of the project.
