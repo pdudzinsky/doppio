@@ -23,7 +23,9 @@
 
 </div>
 
-Uruchom długie zadanie w Claude Code, włącz na pasku menu tryb bez uśpienia, zamknij klapę i idź. MacBook pracuje dalej, a Ty śledzisz sesję z telefonu przez [Remote Control](https://code.claude.com/docs/en/remote-control). Tak samo zadziała kompilacja, pobieranie albo kopia zapasowa.
+Uruchom długie zadanie w Claude Code, włącz na pasku menu tryb bez uśpienia, zamknij klapę i odejdź od biurka. MacBook pracuje dalej, a Ty śledzisz sesję z telefonu przez [Remote Control](https://code.claude.com/docs/en/remote-control). Tak samo zadziała kompilacja, pobieranie albo kopia zapasowa.
+
+Samo `caffeinate` tu nie wystarczy: bez zewnętrznego monitora zamknięcie klapy i tak usypia MacBooka. Doppio wyłącza uśpienie w całym systemie za pośrednictwem małego pomocnika, jedynej części, która działa jako root ([Jak to działa](#jak-to-działa)).
 
 Tryb bez uśpienia działa bez limitu albo do ustawionej godziny. Kończy się też sam, zanim rozładuje się bateria albo Mac się przegrzeje.
 
@@ -31,14 +33,14 @@ Wersja 0.1 robi tę jedną rzecz. Polecenie „Uśpij MacBooka” z telefonu to 
 
 ## Wymagania
 
-- MacBook z Apple Silicon
+- MacBook z układem scalonym Apple (Apple silicon)
 - macOS 26 lub nowszy
-- Command Line Tools ze Swiftem 6 lub nowszym (krok 1 poniżej); Xcode nie jest potrzebny
+- aktualne Command Line Tools (krok 1 poniżej); Xcode nie jest potrzebny
 - konto administratora, bo instalator używa `sudo`; Doppio działa potem tylko na koncie, z którego je zainstalowano
 
 ## Instalacja
 
-Gotowej paczki do pobrania jeszcze nie ma, bo Doppio nie jest podpisane certyfikatem Apple Developer ID. Aplikację budujesz ze źródeł na swoim Macu; samo budowanie trwa minutę albo dwie.
+Gotowej paczki do pobrania jeszcze nie ma, bo Doppio nie jest podpisane certyfikatem Apple Developer ID. Aplikację budujesz ze źródeł na swoim Macu; samo budowanie trwa minutę albo dwie. Każde polecenie poniżej wklej do Terminala (Aplikacje > Narzędzia) i naciśnij Return.
 
 1. Zainstaluj Command Line Tools, jeśli jeszcze ich nie masz:
 
@@ -48,7 +50,7 @@ Gotowej paczki do pobrania jeszcze nie ma, bo Doppio nie jest podpisane certyfik
 
    Otworzy się okno: kliknij „Instaluj” i poczekaj do końca, zanim przejdziesz dalej. Jeśli Terminal odpowie, że narzędzia są już zainstalowane, sprawdź tylko, czy nie czeka na nie uaktualnienie (Ustawienia systemowe > Ogólne > Uaktualnienia).
 
-   Jeśli Terminal pokaże „Możliwy złośliwy kod, wklejenie zablokowane”, to tak macOS ostrzega osoby, które rzadko go używają. Sprawdź polecenie i wybierz „Wklej mimo to”.
+   Jeśli Terminal pokaże „Możliwy złośliwy kod, wklejenie zablokowane”, to tak macOS ostrzega osoby, które rzadko używają Terminala. Sprawdź polecenie i wybierz „Wklej mimo to”.
 
 2. Pobierz kod źródłowy:
 
@@ -63,15 +65,15 @@ Gotowej paczki do pobrania jeszcze nie ma, bo Doppio nie jest podpisane certyfik
    make run-mock
    ```
 
-4. Zainstaluj Doppio. Część aplikacji działa jako root, więc przed wpisaniem hasła przejrzyj [scripts/install.sh](scripts/install.sh).
+4. Zainstaluj Doppio. Część aplikacji działa jako root, więc przed wpisaniem hasła przejrzyj [scripts/install.sh](scripts/install.sh). Podczas pisania hasło się nie wyświetla.
 
    ```bash
    make install
    ```
 
-5. Kliknij filiżankę na pasku menu i wybierz „Włącz tryb bez uśpienia”: filiżanka napełni się kawą. Jeśli jej nie widać (gdy na pasku brakuje miejsca, ikony się chowają, także za wcięciem ekranu), otwórz Doppio ze Spotlight; menu pojawi się wtedy przy wskaźniku.
+   macOS może poinformować, że Doppio dodało elementy działające w tle: to pomocnik i sama aplikacja, która otwiera się po zalogowaniu. Instalacja zamyka też wersję demo, jeśli jeszcze działa.
 
-macOS może poinformować, że Doppio dodało elementy działające w tle: to pomocnik i sama aplikacja, która otwiera się po zalogowaniu. Instalacja zamyka każde uruchomione Doppio, także wersję demo, i ostrzega, gdy sudo pozwala Twojemu kontu uruchamiać bez hasła `pmset` albo wszystkie polecenia.
+5. Kliknij filiżankę na pasku menu i wybierz „Włącz tryb bez uśpienia”: filiżanka napełni się kawą. Jeśli jej nie widać (gdy na pasku brakuje miejsca, ikony się chowają, także za wcięciem ekranu), otwórz Doppio ze Spotlight; menu pojawi się wtedy przy wskaźniku.
 
 ### Co się instaluje
 
@@ -85,9 +87,10 @@ macOS może poinformować, że Doppio dodało elementy działające w tle: to po
 
 ### Aktualizacja
 
-W folderze z kodem źródłowym:
+Jeśli kod źródłowy jest gdzie indziej niż w `~/doppio`, zmień pierwszy wiersz:
 
 ```bash
+cd ~/doppio
 git pull
 make install
 ```
@@ -96,17 +99,16 @@ Instalacja wyłącza tryb bez uśpienia; po niej włącz go ponownie.
 
 ### Odinstalowanie
 
-W folderze z kodem źródłowym:
-
 ```bash
+cd ~/doppio
 make uninstall
 ```
 
-To polecenie usuwa wszystko z tabeli i ustawienia Doppio, a jeśli Doppio wyłączyło uśpienie, przywraca je. Jeśli folderu już nie ma, najpierw sklonuj go ponownie.
+To polecenie usuwa wszystko z tabeli i ustawienia Doppio, a jeśli Doppio wyłączyło uśpienie, przywraca je. Folder z kodem źródłowym zostaje; możesz go potem usunąć. Jeśli już go nie ma, najpierw sklonuj go ponownie.
 
 ## Jak używać
 
-Lewy, prawy i Control-klik na filiżance otwierają to samo menu. Otwiera je też ponowne uruchomienie Doppio z Findera albo Spotlight.
+Kliknięcie filiżanki, także prawym przyciskiem albo z klawiszem Control, otwiera to samo menu. Otwiera je też ponowne uruchomienie Doppio z Findera albo Spotlight.
 
 - **Filiżanka**: pusta to tryb normalny, z kawą i parą to „Bez uśpienia”. Kropka w rogu oznacza nieprzeczytany komunikat, „!” sprawę do załatwienia, a przygaszona filiżanka łączenie z pomocnikiem.
 - **Góra menu** pokazuje stan: tryb i godzinę końca („Bez uśpienia do 18:50”, „Zostały 3 godz. 42 min”), czy Mac zaśnie po zamknięciu klapy, baterię i to, co blokuje włączenie albo co zakończyło tryb i kiedy.
@@ -128,7 +130,9 @@ Jeśli klapa jest zamknięta, Mac wtedy zasypia. Menu pokazuje, dlaczego tryb si
 
 ### Zanim zamkniesz klapę
 
-Zamknięty MacBook, który nie śpi, nagrzewa się. Zostaw go tam, gdzie ma przepływ powietrza, a nie w torbie ani pod kocem. Przy wyłączonym uśpieniu macOS sam nie uśpi Maca, gdy ten się przegrzewa albo bateria jest prawie pusta. Doppio pilnuje obu tych rzeczy i zamiast tego kończy tryb.
+Zamknięty MacBook, który nie śpi, nagrzewa się. Zostaw go tam, gdzie ma przepływ powietrza, a nie w torbie ani pod kocem. Przy wyłączonym uśpieniu macOS sam nie uśpi Maca, gdy ten się przegrzewa albo poziom baterii jest krytyczny. Doppio pilnuje obu tych rzeczy i zamiast tego kończy tryb.
+
+Zamknięcie klapy wyłącza też wyświetlacz. To, czy i po jakim czasie Mac się wtedy zablokuje, zależy od ustawienia „Wymagaj hasła, gdy wygaszacz jest aktywny lub wyświetlacz był wyłączony” (Ustawienia systemowe > Ekran blokady).
 
 ## Awaryjnie
 
@@ -143,7 +147,7 @@ Polecenie `sudo pmset -a disablesleep 0` zawsze przywraca uśpienie. Resztę opi
 
 ## Jak to działa
 
-Bez zewnętrznego monitora zamknięcie klapy usypia MacBooka nawet wtedy, gdy działa `caffeinate`. Dlatego Doppio korzysta z ogólnosystemowego ustawienia `SleepDisabled` (`pmset -a disablesleep`), które może zmienić tylko root.
+Doppio korzysta z ogólnosystemowego ustawienia `SleepDisabled` (`pmset -a disablesleep`), które może zmienić tylko root.
 
 - **Doppio.app** to aplikacja na pasek menu. Działa na Twoim koncie i sama nie zmienia ustawień zasilania.
 - **doppiod** to mały pomocnik działający jako root (LaunchDaemon). Tylko on zmienia `SleepDisabled`. Pilnuje też limitu oraz progów baterii i temperatury, a po awarii, restarcie albo odinstalowaniu przywraca uśpienie.
@@ -151,7 +155,7 @@ Bez zewnętrznego monitora zamknięcie klapy usypia MacBooka nawet wtedy, gdy dz
 
 ## Język
 
-Doppio mówi po angielsku i po polsku. Język bierze z macOS: ten z dwóch, który stoi wyżej na liście Preferowane języki (Ustawienia systemowe > Ogólne > Język i region), a gdy nie ma tam żadnego z nich, angielski. Żeby wybrać język tylko dla Doppio, dodaj je w sekcji Aplikacje (Ustawienia systemowe > Ogólne > Język i region) albo wpisz to polecenie (dla angielskiego `en` zamiast `pl`):
+Doppio mówi po angielsku i po polsku. Język bierze z macOS: ten z dwóch, który stoi wyżej na liście Preferowane języki (Ustawienia systemowe > Ogólne > Język i region), a gdy nie ma tam żadnego z nich, angielski. Żeby wybrać język tylko dla Doppio, dodaj je tam w sekcji Aplikacje albo wpisz to polecenie (dla angielskiego `en` zamiast `pl`):
 
 ```bash
 defaults write com.doppio.app AppleLanguages -array pl

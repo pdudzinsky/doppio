@@ -24,7 +24,7 @@ pmset -g | grep SleepDisabled
 ## The menu shows a helper error
 <!-- symbol: exclamationmark.triangle -->
 
-When the Doppio menu shows “Doppio helper isn’t running”, “Doppio helper isn’t responding”, “Doppio helper version doesn’t match”, “Unreadable response from the helper” or “Stay Awake isn’t available”, reinstall Doppio. Run this command in the folder with Doppio’s source code; it asks for your password:
+When the Doppio menu shows “Doppio helper isn’t running”, “Doppio helper isn’t responding”, “Doppio helper version doesn’t match”, “Unreadable response from the helper” or “Stay Awake isn’t available”, reinstall Doppio. Run this command in the folder with Doppio’s source code (doppio in your home folder, if you followed the README); it asks for your password:
 
 ```
 make install
@@ -64,6 +64,8 @@ The app: choose Quit Doppio in the Doppio menu or, if the menu does not open, ru
 ```
 launchctl bootout gui/$(id -u)/com.doppio.app
 ```
+
+If the cup is still in the menu bar after that, quit Doppio in Activity Monitor.
 
 ### Disable the helper for good
 

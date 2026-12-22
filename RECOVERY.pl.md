@@ -9,7 +9,7 @@ Aby od razu przywrócić uśpienie, skopiuj to polecenie i uruchom je w Terminal
 sudo pmset -a disablesleep 0
 ```
 
-1. Otwórz Terminal (Programy › Narzędzia).
+1. Otwórz Terminal (Aplikacje › Narzędzia).
 2. Otwórz nowe okno (⌘N), wklej polecenie (⌘V) i naciśnij Return.
 3. Jeśli Terminal zapyta o hasło (Password:), wpisz hasło do Maca i naciśnij Return. Podczas pisania hasło się nie wyświetla.
 
@@ -24,13 +24,13 @@ pmset -g | grep SleepDisabled
 ## Menu pokazuje błąd pomocnika
 <!-- symbol: exclamationmark.triangle -->
 
-Gdy menu Doppio pokazuje „Pomocnik Doppio nie działa”, „Pomocnik Doppio nie odpowiada”, „Pomocnik Doppio ma inną wersję”, „Pomocnik Doppio odpowiada błędnie” albo „Tryb bez uśpienia jest niedostępny”, zainstaluj Doppio ponownie. Uruchom to polecenie w katalogu z kodem źródłowym Doppio; zapyta o hasło:
+Gdy menu Doppio pokazuje „Pomocnik Doppio nie działa”, „Pomocnik Doppio nie odpowiada”, „Pomocnik Doppio ma inną wersję”, „Pomocnik Doppio odpowiada błędnie” albo „Tryb bez uśpienia jest niedostępny”, zainstaluj Doppio ponownie. Uruchom to polecenie w folderze z kodem źródłowym Doppio (po instalacji według README to doppio w folderze domowym); zapyta o hasło:
 
 ```
 make install
 ```
 
-Instalacja uruchamia pomocnika na nowo, w wersji zgodnej z aplikacją. Jeśli nie masz już tego katalogu, pobierz kod źródłowy ponownie: [github.com/pdudzinsky/doppio](https://github.com/pdudzinsky/doppio).
+Instalacja uruchamia pomocnika na nowo, w wersji zgodnej z aplikacją. Jeśli nie masz już tego folderu, pobierz kod źródłowy ponownie: [github.com/pdudzinsky/doppio](https://github.com/pdudzinsky/doppio).
 
 ## Pomocnik nie może zapisać stanu
 <!-- symbol: internaldrive -->
@@ -38,13 +38,13 @@ Instalacja uruchamia pomocnika na nowo, w wersji zgodnej z aplikacją. Jeśli ni
 Gdy menu pokazuje „Pomocnik Doppio nie może zapisać stanu”:
 
 1. Sprawdź, czy na dysku jest wolne miejsce.
-2. Jeśli komunikat nie zniknie w ciągu minuty, zainstaluj Doppio ponownie. Uruchom to polecenie w katalogu z kodem źródłowym Doppio:
+2. Jeśli komunikat nie zniknie w ciągu minuty, zainstaluj Doppio ponownie. Uruchom to polecenie w folderze z kodem źródłowym Doppio:
 
    ```
    make install
    ```
 
-   Instalacja tworzy katalog stanu pomocnika (`/Library/Application Support/Doppio`), jeśli go brakuje, i przywraca mu właściciela i uprawnienia.
+   Instalacja tworzy folder stanu pomocnika (`/Library/Application Support/Doppio`), jeśli go brakuje, i przywraca mu właściciela i uprawnienia.
 
 ## Zatrzymaj, wyłącz albo usuń Doppio
 <!-- symbol: power -->
@@ -65,6 +65,8 @@ Aplikację: wybierz „Zakończ Doppio” w menu Doppio albo, gdy menu się nie 
 launchctl bootout gui/$(id -u)/com.doppio.app
 ```
 
+Jeśli filiżanka nadal jest na pasku menu, zakończ Doppio w Monitorze aktywności.
+
 ### Wyłącz pomocnika na stałe
 
 Wyłącz go bez usuwania:
@@ -75,7 +77,7 @@ sudo launchctl disable system/com.doppio.helper
 
 Potem zatrzymaj pomocnika jak wyżej. Samo wyłączenie nie zatrzymuje działającego pomocnika.
 
-Aby znów go włączyć, zainstaluj Doppio ponownie (instalacja sama cofa wyłączenie). Uruchom to polecenie w katalogu z kodem źródłowym Doppio:
+Aby znów go włączyć, zainstaluj Doppio ponownie (instalacja sama cofa wyłączenie). Uruchom to polecenie w folderze z kodem źródłowym Doppio:
 
 ```
 make install
@@ -93,7 +95,7 @@ sudo launchctl bootstrap system /Library/LaunchDaemons/com.doppio.helper.plist
 
 ### Usuń wszystko
 
-Jeśli katalogu z kodem źródłowym Doppio już nie ma, najpierw pobierz go ponownie: [github.com/pdudzinsky/doppio](https://github.com/pdudzinsky/doppio). W tym katalogu uruchom jedno z tych poleceń:
+Jeśli folderu z kodem źródłowym Doppio już nie ma, najpierw pobierz go ponownie: [github.com/pdudzinsky/doppio](https://github.com/pdudzinsky/doppio). W tym folderze uruchom jedno z tych poleceń:
 
 ```
 make uninstall

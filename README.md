@@ -23,7 +23,9 @@ English · [Polski](README.pl.md)
 
 </div>
 
-Start a long Claude Code task, turn on Stay Awake in the menu bar, close the lid and go. Your MacBook keeps working, and you follow the session from your phone through [Remote Control](https://code.claude.com/docs/en/remote-control). A build, a download or a backup works just as well.
+Start a long Claude Code task, turn on Stay Awake in the menu bar, close the lid and walk away. Your MacBook keeps working, and you follow the session from your phone through [Remote Control](https://code.claude.com/docs/en/remote-control). A build, a download or a backup works just as well.
+
+`caffeinate` is not enough here: without an external display, closing the lid puts a MacBook to sleep anyway. Doppio turns off sleep for the whole system through a small helper, its only part that runs as root ([How it works](#how-it-works)).
 
 Stay Awake runs with no time limit or until a time you set. It also ends on its own before the battery runs out or the Mac overheats.
 
@@ -33,12 +35,12 @@ Version 0.1 does this one thing. A command that puts the MacBook to sleep from y
 
 - a MacBook with Apple silicon
 - macOS 26 or later
-- the Command Line Tools with Swift 6 or later (step 1 below); Xcode is not needed
+- the Command Line Tools, up to date (step 1 below); Xcode is not needed
 - an administrator account, because the installer uses `sudo`; Doppio then works only in the account that installed it
 
 ## Install
 
-There is no ready-made download yet, because Doppio is not signed with an Apple Developer ID. You build it from source on your own Mac; the build itself takes a minute or two.
+There is no ready-made download yet, because Doppio is not signed with an Apple Developer ID. You build it from source on your own Mac; the build itself takes a minute or two. Paste each command below into Terminal (Applications > Utilities) and press Return.
 
 1. Install the Command Line Tools, if you do not have them yet:
 
@@ -46,7 +48,7 @@ There is no ready-made download yet, because Doppio is not signed with an Apple 
    xcode-select --install
    ```
 
-   A window opens: click Install and wait until it finishes before you go on. If Terminal says that the tools are already installed, only check for an update to them in System Settings > General > Software Update.
+   A window opens: click Install and wait until it finishes before you go on. If Terminal says that the tools are already installed, just make sure that no update to them is waiting in System Settings > General > Software Update.
 
    If Terminal shows “Possible Malware, Paste Blocked”, this is how macOS warns people who rarely use Terminal. Check the command, then choose Paste Anyway.
 
@@ -63,15 +65,15 @@ There is no ready-made download yet, because Doppio is not signed with an Apple 
    make run-mock
    ```
 
-4. Install Doppio. Part of it runs as root, so read [scripts/install.sh](scripts/install.sh) before you type your password.
+4. Install Doppio. Part of it runs as root, so read [scripts/install.sh](scripts/install.sh) before you type your password. Terminal shows nothing while you type it.
 
    ```bash
    make install
    ```
 
-5. Click the cup in the menu bar and choose Turn On Stay Awake: the cup fills with coffee. If you cannot see the cup (a full menu bar hides icons, also behind the notch), open Doppio from Spotlight; its menu then opens at the pointer.
+   macOS may tell you that Doppio added background items: these are its helper and the app, which opens at login. Installing also quits the demo, if it is still running.
 
-macOS may tell you that Doppio added background items: these are its helper and the app, which opens at login. Installing quits every running Doppio, the demo included, and warns you when sudo lets your account run `pmset`, or every command, without a password.
+5. Click the cup in the menu bar and choose Turn On Stay Awake: the cup fills with coffee. If you cannot see the cup (a full menu bar hides icons, also behind the notch), open Doppio from Spotlight; its menu then opens at the pointer.
 
 ### What gets installed
 
@@ -85,9 +87,10 @@ macOS may tell you that Doppio added background items: these are its helper and 
 
 ### Update
 
-In the folder with the source code:
+If the source code is somewhere other than `~/doppio`, change the first line:
 
 ```bash
+cd ~/doppio
 git pull
 make install
 ```
@@ -96,20 +99,19 @@ Installing turns off Stay Awake; turn it on again afterwards.
 
 ### Uninstall
 
-In the folder with the source code:
-
 ```bash
+cd ~/doppio
 make uninstall
 ```
 
-This removes everything in the table and Doppio’s settings, and restores sleep if Doppio had turned it off. If you have deleted the folder, clone it again first.
+This removes everything in the table and Doppio’s settings, and restores sleep if Doppio had turned it off. The folder with the source code stays; you can delete it afterwards. If it is already gone, clone it again first.
 
 ## Using Doppio
 
 A click, a right-click and a Control-click on the cup open the same menu. Opening Doppio again from the Finder or Spotlight opens it too.
 
 - **The cup**: empty when Stay Awake is off, with coffee and steam when it is on. A dot in the corner means an unread notice, a “!” something you need to take care of, and a dimmed cup that Doppio is connecting to the helper.
-- **The top of the menu** shows the status: the mode and when it ends (“Stay Awake until 6:50 PM”, “3 hr 42 min remaining”), whether your Mac sleeps when you close the lid, the battery, and what keeps Stay Awake from turning on, or what ended it and when.
+- **The top of the menu** shows the status: the mode and when it ends (“Stay Awake until 18:50”, “3 hr 42 min remaining”), whether your Mac sleeps when you close the lid, the battery, and what keeps Stay Awake from turning on, or what ended it and when.
 - **Commands**: Turn On Stay Awake, Turn On with Time Limit › (For 1 Hour, For 2 Hours or For 4 Hours, each with its end time, or Until a Specific Time…), and while Stay Awake is on, Turn Off Stay Awake and Change Time Limit › (the same choices, No Time Limit and, when a limit is set, Extend by 1 Hour).
 - **When needed**: Restore Sleep, Copy Recovery Command and Clear Notice.
 - **Always**: Recovery Guide (RECOVERY.md in a window) and Quit Doppio (⌘Q). Quitting turns off Stay Awake.
@@ -130,6 +132,8 @@ If the lid is closed, your Mac then goes to sleep. The menu shows why Stay Awake
 
 A closed MacBook that stays awake gets warm. Leave it where air can move around it, not in a bag or under a blanket. While sleep is turned off, macOS itself does not put the Mac to sleep when it overheats or the battery is critically low. Doppio watches both and ends Stay Awake instead.
 
+Closing the lid also turns off the display. Whether your Mac locks then, and how soon, is up to System Settings > Lock Screen (“Require password after screen saver begins or display is turned off”).
+
 ## In an emergency
 
 `sudo pmset -a disablesleep 0` always restores sleep. [RECOVERY.md](RECOVERY.md) covers the rest; the menu shows it as Recovery Guide, with a button that copies the command.
@@ -143,7 +147,7 @@ A closed MacBook that stays awake gets warm. Leave it where air can move around 
 
 ## How it works
 
-Without an external display, closing the lid puts a MacBook to sleep even while `caffeinate` runs. Doppio therefore uses the system-wide `SleepDisabled` setting (`pmset -a disablesleep`), which only root can change.
+Doppio uses the system-wide `SleepDisabled` setting (`pmset -a disablesleep`), which only root can change.
 
 - **Doppio.app** is the menu bar app. It runs as you and changes no power settings itself.
 - **doppiod** is a small helper that runs as root (a LaunchDaemon). Only the helper changes `SleepDisabled`. It also enforces the time limit and the battery and temperature limits, and restores sleep after a crash, a restart or an uninstall.
@@ -151,7 +155,7 @@ Without an external display, closing the lid puts a MacBook to sleep even while 
 
 ## Language
 
-Doppio speaks English and Polish. It takes its language from macOS: whichever of the two comes first in the Preferred Languages list (System Settings > General > Language & Region), or English when neither is on the list. To choose a language for Doppio alone, add it under Applications (System Settings > General > Language & Region), or run this command (for Polish, `pl` instead of `en`):
+Doppio speaks English and Polish. It takes its language from macOS: whichever of the two comes first in the Preferred Languages list (System Settings > General > Language & Region), or English when neither is on the list. To choose a language for Doppio alone, add Doppio under Applications in the same settings, or run this command (for Polish, `pl` instead of `en`):
 
 ```bash
 defaults write com.doppio.app AppleLanguages -array en
