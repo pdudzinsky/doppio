@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: swift --version
+      - run: make test
+
+  app:
+    name: Build the app
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make app
+      - name: Check the signature and the bundle
+        run: |
+          codesign --verify --strict --verbose=2 build/Doppio.app
+          plutil -lint build/Doppio.app/Contents/Info.plist
+          test -x build/Doppio.app/Contents/Helpers/doppiod
+          test -f build/Doppio.app/Contents/Resources/en.lproj/RECOVERY.md
+          test -f build/Doppio.app/Contents/Resources/pl.lproj/RECOVERY.md
+
+  scripts:
+    name: Check the scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: shellcheck --severity=warning scripts/*.sh

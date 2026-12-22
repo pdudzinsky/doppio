@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+
+# Swift Package Manager and Xcode
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Build output
+/build/
+/dist/
+*.app/
+*.dSYM/
+
+# Logs
+*.log
+*.jsonl
+
+# Private notes. On macOS (core.ignorecase) this also hides a folder named Private/: do not give a source folder
+# that name.
+**/private/
+
+# Local AI tooling
+CLAUDE.md
+.claude/
+graphify-out/
