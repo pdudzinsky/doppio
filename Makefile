@@ -4,10 +4,11 @@ SWIFT       ?= swift
 # start, not even for an empty package (“Could not initialize build system”). So the flag stays.
 BUILD_FLAGS := --build-system native
 DEV_DIR     := $(shell xcode-select -p 2>/dev/null)
-# Command Line Tools keep Swift Testing outside the default search paths.
+# Command Line Tools keep Swift Testing, and a library it loads, outside the default search paths.
 ifneq (,$(findstring CommandLineTools,$(DEV_DIR)))
 TESTING_FW  := $(DEV_DIR)/Library/Developer/Frameworks
-TEST_FLAGS  := -Xswiftc -F$(TESTING_FW) -Xlinker -rpath -Xlinker $(TESTING_FW)
+TESTING_LIB := $(DEV_DIR)/Library/Developer/usr/lib
+TEST_FLAGS  := -Xswiftc -F$(TESTING_FW) -Xlinker -rpath -Xlinker $(TESTING_FW) -Xlinker -rpath -Xlinker $(TESTING_LIB)
 endif
 APP         := build/Doppio.app
 SNAPSHOTS   := build/snapshots
