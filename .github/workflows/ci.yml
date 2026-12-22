@@ -50,6 +50,7 @@ jobs:
           sleep 3
           launchctl print system/com.doppio.helper | grep 'state = running'
           make uninstall
+          if launchctl print system/com.doppio.helper >/dev/null 2>&1; then echo "Still loaded: com.doppio.helper"; exit 1; fi
           for path in "${installed[@]}"; do
             if [ -e "$path" ]; then echo "Left behind: $path"; exit 1; fi
           done
