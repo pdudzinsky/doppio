@@ -7,6 +7,7 @@
 **Nie pozwala MacBookowi zasnąć: przy zamkniętej klapie, na baterii i bez zewnętrznego monitora.**
 
 [![CI](https://github.com/pdudzinsky/doppio/actions/workflows/ci.yml/badge.svg)](https://github.com/pdudzinsky/doppio/actions/workflows/ci.yml)
+[![Wersja 0.1.0](https://img.shields.io/badge/wersja-0.1.0-blue)](CHANGELOG.md)
 [![macOS 26 lub nowszy](https://img.shields.io/badge/macOS-26%2B-blue)](#wymagania)
 [![Licencja: MIT](https://img.shields.io/badge/licencja-MIT-green)](LICENSE)
 
@@ -29,7 +30,7 @@ Samo `caffeinate` tu nie wystarczy: bez zewnętrznego monitora zamknięcie klapy
 
 Tryb bez uśpienia działa bez limitu albo do ustawionej godziny. Kończy się też sam, zanim rozładuje się bateria albo Mac się przegrzeje.
 
-Wersja 0.1 robi tę jedną rzecz. Polecenie „Uśpij MacBooka” z telefonu to następny etap.
+Na razie Doppio robi tę jedną rzecz. Polecenie „Uśpij MacBooka” z telefonu to następny etap.
 
 ## Wymagania
 
@@ -94,6 +95,8 @@ cd ~/doppio
 git pull
 make install
 ```
+
+Jeśli masz wydanie pobrane jako plik zip, `git pull` tam nie zadziała: pobierz [najnowsze wydanie](https://github.com/pdudzinsky/doppio/releases/latest) i uruchom `make install` w jego folderze.
 
 Instalacja wyłącza tryb bez uśpienia; po niej włącz go ponownie.
 

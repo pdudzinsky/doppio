@@ -15,4 +15,4 @@ Report vulnerabilities privately through GitHub: open the security tab of this r
 - privilege escalation through `doppiod`, `scripts/install.sh` or `scripts/uninstall.sh`;
 - any way for a process other than the owner's Doppio app to keep the Mac awake, or to stop the helper from returning the Mac to normal sleep.
 
-Known limit of version 0.1: the helper accepts XPC connections from any process of the user who installed it (the UID in `/Library/Application Support/Doppio/config.json`), not only from the signed app. The worst such a process can do is keep the Mac awake; the battery and temperature guards still end the mode. A code-signing requirement comes with signed releases.
+Known limit: the helper accepts XPC connections from any process of the user who installed it (the UID in `/Library/Application Support/Doppio/config.json`), not only from the signed app. The worst such a process can do is keep the Mac awake; the battery and temperature guards still end the mode. A code-signing requirement comes with signed releases.

@@ -7,6 +7,7 @@
 **Keeps your MacBook awake with the lid closed, on battery and without an external display.**
 
 [![CI](https://github.com/pdudzinsky/doppio/actions/workflows/ci.yml/badge.svg)](https://github.com/pdudzinsky/doppio/actions/workflows/ci.yml)
+[![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-blue)](CHANGELOG.md)
 [![macOS 26 or later](https://img.shields.io/badge/macOS-26%2B-blue)](#requirements)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -29,7 +30,7 @@ Start a long Claude Code task, turn on Stay Awake in the menu bar, close the lid
 
 Stay Awake runs with no time limit or until a time you set. It also ends on its own before the battery runs out or the Mac overheats.
 
-Version 0.1 does this one thing. A command that puts the MacBook to sleep from your phone is the next stage.
+For now, Doppio does this one thing. A command that puts the MacBook to sleep from your phone is the next stage.
 
 ## Requirements
 
@@ -94,6 +95,8 @@ cd ~/doppio
 git pull
 make install
 ```
+
+If you downloaded a release as a zip file, `git pull` does not work there: download the [newest release](https://github.com/pdudzinsky/doppio/releases/latest) and run `make install` in its folder.
 
 Installing turns off Stay Awake; turn it on again afterwards.
 
