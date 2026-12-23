@@ -45,7 +45,7 @@ To try a change with the real helper, install it with `make install`. If your Ma
 - **Documents**: `README.md` and `README.pl.md` say the same, and so do `RECOVERY.md` and `RECOVERY.pl.md`. The app shows the recovery guide in a window and reads its headings, steps and commands, so run `make test` after you change it.
 - **Protocol**: the app and the helper compare `DoppioIDs.protocolVersion`. The comment beside it in `Sources/DoppioCore/Shared.swift` says when to raise it.
 - **Looks**: after a visible change run `make snapshots` and look through `build/snapshots`. `make readme-images` redraws the README’s pictures.
-- **Changelog**: add a line to [CHANGELOG.md](CHANGELOG.md) for every change a user can notice.
+- **Changelog**: add a line under “Unreleased” in [CHANGELOG.md](CHANGELOG.md) for every change a user can notice.
 
 ## Commits and pull requests
 
@@ -54,3 +54,10 @@ To try a change with the real helper, install it with `make install`. If your Ma
 - `make test` must pass; the one accepted failure is `polishHasNoEnglish` while a Polish text is still missing. On every pull request CI builds the app, runs the tests, installs and removes Doppio on a clean Mac, and checks the scripts.
 
 Your contribution is licensed under the [MIT License](LICENSE), like the rest of the project.
+
+## Releases
+
+The maintainer makes a release in two steps:
+
+1. A pull request raises the version in `Resources/Info.plist` (`CFBundleShortVersionString`, and `CFBundleVersion` by one) and in the badge of both READMEs. In [CHANGELOG.md](CHANGELOG.md) the changes under “Unreleased” move under the new number and its date. `make test` fails while the version differs between these files.
+2. After the merge, the commit on `main` gets a tag such as `v0.1.0` and a GitHub release with that part of the changelog and a link to [Install](README.md#install) in the README.

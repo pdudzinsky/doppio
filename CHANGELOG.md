@@ -4,7 +4,9 @@ What changed in Doppio, newest first. The format follows [Keep a Changelog](http
 
 ## Unreleased
 
-The first version, 0.1.0.
+## 0.1.0 - 2026-12-23
+
+The first release.
 
 ### Added
 
